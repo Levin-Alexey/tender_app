@@ -202,7 +202,7 @@ async def analyze_text_with_deepseek_analytics(text: str) -> dict:
 5. В cost_drivers отрази персонал и графики, площади, работу по выходным, расходники, оборудование, спецтехнику, дополнительные работы, удаленность, лицензии и другие условия, влияющие на стоимость.
 6. В risks отрази лицензии, допуски, медкнижки, гражданство, страхование, аренду, сторону предоставления оборудования/материалов, неясные объемы и рискованные договорные требования.
 7. Если по карточке тендера данных нет — ставь status="missing", value="". НИКОГДА НЕ ДОДУМЫВАЙ.
-8. В overall_assessment.readiness: ready — критичных пробелов нет; needs_clarification — есть вопросы до расчета; high_risk — есть существенные риски или конфликты.
+8. В overall_assessment.readiness: ready - критичных пробелов нет; needs_clarification — есть вопросы до расчета; high_risk — есть существенные риски или конфликты.
 """
     payload = {"model": "deepseek/deepseek-v4.1-flash-1017", "messages": [{"role": "system", "content": system_prompt}, {"role": "user", "content": f"Проанализируй текст и верни JSON:\n\n{text}"}], "reasoning": {"enabled": True}, "temperature": 0.1, "response_format": {"type": "json_object"}}
     async with httpx.AsyncClient(timeout=240.0) as client:
